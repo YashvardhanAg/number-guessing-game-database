@@ -13,7 +13,6 @@ else
  BEST_SCORE="$($PSQL "SELECT best_score FROM profiles WHERE username='$USERNAME'")"
   echo Welcome back, $USERNAME! You have played $GAMES_PLAYED games, and your best game took $BEST_SCORE guesses.
 fi
-MAIN_GAME(){
 SECRET_NUMBER=$(($RANDOM%1000 + 1))
 echo Guess the secret number between 1 and 1000:
 read GUESSED_NUMBER
@@ -40,5 +39,3 @@ then
  BEST_SCORE=$TURNS
 fi
 PROFILE_UPDATE_STATUS="$($PSQL "UPDATE profiles SET games_played=$GAMES_PLAYED+1,best_score=$BEST_SCORE WHERE username='$USERNAME'")"
-}
-MAIN_GAME
